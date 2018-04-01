@@ -59,10 +59,10 @@ You can use this tech card icon as a template:
 Assuming you already have a ScriptPane interface in your mod, you can now add it to the Quickbar with a simple patch.
 
 * Note down the asset path for the interface configuration (generally `something.config`, always JSON).  
-For the CompactInterfaces mod, this would be `/interface/colorPicker/colorPicker.config`.
-* In your mod folder, create a folder `quickbar` containing a new text file `icons.json.patch`.
-    I.e. `/Starbound-CompactInterfaces-master/quickbar/icons.json.patch`.
-* Add the following code to the patch file.
+  I.e. `/interface/colorPicker/colorPicker.config`.
+* In your mod folder, create a folder `quickbar` containing a new text file `icons.json.patch`.  
+  I.e. `/Starbound-CompactInterfaces-master/quickbar/icons.json.patch`.
+* Put the following code in the text file.
 
 ```json
 [
@@ -82,6 +82,24 @@ For the CompactInterfaces mod, this would be `/interface/colorPicker/colorPicker
 * Replace `INTERFACE_PATH` with the asset path to the interface configuration.
 * Replace `ICON_PATH` with the asset path to your interface icon.
 
+For the CompactInterfaces mod, you should end up with something similar to the following code:
+
+```
+[
+  {
+    "op": "add",
+    "path": "/normal/-",
+    "value": {
+      "label": "Color Picker",
+      "pane": "/interface/colorPicker/colorPicker.config",
+      "icon": "/interface/colorPicker/icon.png"
+    }
+  }
+]
+```
+
 ### Done
 
 You now have everything set up to open your interface from the Quickbar. Simply boot up the game and give it a go!
+
+![](https://i.imgur.com/1XZaOwr.png)

@@ -14,7 +14,7 @@ In your Lua script, you can write any code you want. Basically, you can see the 
 When your script is first selected from the Quickbar, the full script will be loaded. After the script is loaded (and every consecutive time the script is selected from the Quickbar), the script action will fire.
 
 In your script, create a new function in the `module` table.  
-This will be your script action. Remember the function name, as you'll need it when writing the Quickbar patch (see [Script Action](#script-action).
+This will be your script action. Remember the function name, as you'll need it when writing the Quickbar patch (see [Script Action](#script-action)).
 
 ```lua
 function module.myAction()

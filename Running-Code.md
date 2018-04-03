@@ -19,7 +19,7 @@ In your script, create a new function in the `module` table. This will be your s
 
 ```lua
 function module.myAction()
-  player.giveItem("money", 1)
+  player.giveItem({ name = "money", count = 25 })
 end
 ```
 

@@ -1,5 +1,3 @@
-## Early Draft!
-
 A neat feature of the Quickbar is the ability to directly run your code without having to open an interface.  
 The code can access any of the Starbound Lua tables available to ScriptPanes (player, world, etc.).
 

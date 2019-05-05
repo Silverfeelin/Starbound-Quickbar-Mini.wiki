@@ -1,3 +1,5 @@
+> **Deprecated (but still functional). This documentation needs to be updated for v0.36.**
+
 This page will help you set up the Quickbar and expose a custom ScriptPane interface in just a couple of minutes.
 
 If you don't have your own mod already, you can still follow the guide while using the code found in [Silverfeelin/CompactInterfaces](https://github.com/Silverfeelin/Starbound-CompactInterfaces).

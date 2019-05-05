@@ -1,3 +1,5 @@
+> **Deprecated (but still functional). This documentation needs to be updated for v0.36.**
+
 A neat feature of the Quickbar is the ability to directly run your code without having to open an interface.  
 The code can access any of the Starbound Lua tables available to ScriptPanes (player, world, etc.).
 

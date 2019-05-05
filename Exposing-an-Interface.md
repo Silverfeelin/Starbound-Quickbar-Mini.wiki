@@ -1,3 +1,5 @@
+> **Deprecated (but still functional). This documentation needs to be updated for v0.36.**
+
 To add an interface to the Quickbar so that users can access it, the Quickbar icons configuration has to be patched.
 
 If you haven't already done so, make sure the Quickbar is added as a dependency in your own mod! See [[Quick Start]].

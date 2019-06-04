@@ -1,15 +1,12 @@
-> **Deprecated (but still functional). This documentation needs to be updated for v0.36.**
-
 To add an interface to the Quickbar so that users can access it, the Quickbar icons configuration has to be patched.
 
 If you haven't already done so, make sure the Quickbar is added as a dependency in your own mod! See [[Quick Start]].
 
-### Help with Patching
+#### Help with Patching
 
-If you're not familiar with writing patches, feel free to check out [Kawa's JSON Lab](http://helmet.kafuka.org/sbmods/json/). In particular, the patcher can be extremely useful as it can generate patches for you, and show you what the resulting JSON will be after a patch is applied.
+If you're not familiar with writing patches, feel free to check out [Kawa's JSON Lab](http://helmet.kafuka.org/sbmods/json/). In particular, the patcher can be extremely useful as it can generate patches for you and show you what the resulting JSON will be after a patch is applied.
 
-| ![](https://i.imgur.com/1j3a7eP.png) |
-|---|
+![](https://i.imgur.com/P7j4yrT.png)
 
 ## Quickbar Icons Configuration
 
@@ -19,7 +16,7 @@ When the Quickbar opens, all interfaces present in this file are added to the Qu
 
 ### Patching
 
-To add your interface, simply patch the file to add your own JSON object. For multiple interfaces, you'll need to chain multiple add operations.
+To add your interface, simply patch the file to add your own JSON object. You can repeat this addition if you want to add multiple interfaces.
 
 * Create a file `/quickbar/icons.json.patch` in your mod folder.
   * Make sure the file extension is `.patch` and not `.txt`!
@@ -30,76 +27,73 @@ You can use the below template and fill in the details by reading the rest of th
 [
   {
     "op": "add",
-    "path": "/normal/-",
+    "path": "/items/IDENTIFIER",
     "value": {
-      "label": "INTERFACE_LABEL",
-      "pane": "INTERFACE_PATH",
-      "icon": "ICON_PATH"
+      "label": "LABEL",
+      "icon": "ICON",
+      "weight": 0,
+      "action": [ "ACTION" ],
     }
   }
 ]
 ```
 
-### Group
+#### Identifier
 
-Interfaces can be added to various groups, which will determine when and where the interfaces are shown in the list.
+Each interface needs a unique identifier. This can be any string, but using a simple name may lead to conflicts with other mods.
 
-You can assign your interface to a specific group by using the right path in your patch.  Keep in mind that the group names are case-sensitive!  
-For example, you can add your interface to the `admin` group with `"path": "/admin/-"`.
+| Example |
+|---|
+| `"/items/silverfeelin:wardrobe"` |
 
-The below table shows all available groups. These groups are listed in the same order they're used by the Quickbar. Interfaces in the first group will be listed before interfaces in the second group, et cetera.
-
-| Name | Color | Description |
-|---|:---:|---|
-| `priority` | ![Green](https://i.imgur.com/hyM1QWU.png "Green") | Interfaces will be displayed at the top of the list. |
-| `admin` | ![Purple](https://i.imgur.com/Kn0LvWV.png "Purple") | Interfaces will only be displayed while in `/admin` mode. |
-| `normal` | | Interfaces will always be displayed. |
-
-### Label
+#### Label
 
 The `label` parameter is used to display your interface name to users. It will be displayed in the Quickbar next to your interface icon.
 
-For example, `"label": "My Cool Interface"`.
+> You can use color codes to the label to make your interface stick out!
 
-### Pane
+Example: `"^cyan;My Cool Interface"`.
 
-The `pane` parameter should point to your ScriptPane configuration file.
 
-For example, `"pane": "/interface/myInterface/myInterface.config"`.
+#### Icon
 
-It can also be a table with parameters passed to `player.interact(interactionType, config, [sourceEntityId])` (see official Starbound Lua documentation).
+The icon parameter is used to display a small icon next to your interface name (label).
+You'll generally want to create or use a 16x16 sprite. Expected value is the asset path to an icon.
 
-```json5
-"pane": {
-  "interactionType": "OpenTeleportDialog",
-  "config": {
-    // Whatever parameters OpenTeleportDialog uses...
-  }
-  // sourceEntityId not (currently) supported!
-}
-```
+Example: `"/items/generic/other/techcard.png"`.
 
-### Icon
+### Weight
 
-The icon parameter should point to a small icon displayed in the Quickbar next to your interface name (label).
-You'll generally want to create or use a 16x16 sprite (with a transparent background).
+The weight parameter can be used to set the priority of your interface. A lower value will be listed above a higher value. Entries with the same weight are sorted alphabetically based on their label.
 
-For example, `"icon": "/items/generic/other/techcard.png"`.
+The main interfaces available in the Quickbar range from `-1150` to `-1000`.
 
-### Complete Example
+### Action
 
-The below example will work for the [Starbound-CompactInterfaces](https://github.com/Silverfeelin/Starbound-CompactInterfaces) mod, minus the icon. Users will only see the option while they have admin mode enabled.
+The action defines what the Quickbar does when someone opens your interface.
 
-```json
-[
-  {
-    "op": "add",
-    "path": "/admin/-",
-    "value": {
-      "label": "Color Picker",
-      "pane": "/interface/colorPicker/colorPicker.config",
-      "icon": "/interface/colorPicker/icon.png"
-    }
-  }
-]
+#### pane
+
+This action will trigger a `player.interact`  call. Although this is generally used to open a ScriptPane interface, it can be used for any interaction.
+
+| Examples |
+|---|
+| `[ "pane", "/interface/colorPicker/colorPicker.config" ]` |
+| `[ "pane", { "type": "OpenTeleportDialog", "config": ... } ]`
+
+* **exec**
+
+You can also run code directly through the Quickbar. When the user clicks on the menu entry, the provided script will be executed in the context of a ScriptPane interface. This means you can access tables like `player` and `world`.
+
+A simple use case for `exec` is to dynamically build an interface from a configuration, which can then be opened using `player.interact`.
+
+| Example |
+|---|
+| `[ "exec", "/scripts/myScript.lua" ]`
+
+`/scripts/myScript.lua`
+```lua
+local cfg = root.assetJson("/interface/scripted/mmupgrade/mmupgradegui.original.config")
+cfg.gui.windowtitle.title = "  ^#3e7fec;M^#437beb;a^#4777ea;t^#4b72e9;t^#4f6ee8;e^#546ae7;r ^#5c61e4;M^#605de3;a^#6558e2;n^#6954e1;i^#6d50e0;p^#714bdf;u^#7547dd;l^#7a43dc;a^#7e3edb;t^#823ada;o^#8636d9;r ^#8f2dd7;u^#9329d5;p^#9724d4;g^#9c20d3;r^#a01cd2;a^#a417d1;d^#a813d0;e^#ac0fce;s^reset;"
+player.interact("ScriptPane", cfg)
 ```

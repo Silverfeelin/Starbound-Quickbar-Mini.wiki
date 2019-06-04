@@ -1,3 +1,5 @@
+> **Deprecated (but still functional). This documentation needs to be updated for v0.36.**
+
 To add an interface to the Quickbar so that users can access it, the Quickbar icons configuration has to be patched.
 
 If you haven't already done so, make sure the Quickbar is added as a dependency in your own mod! See [[Quick Start]].
@@ -8,13 +10,13 @@ If you're not familiar with writing patches, feel free to check out [Kawa's JSON
 
 ![](https://i.imgur.com/P7j4yrT.png)
 
-## Quickbar Icons Configuration
+# Quickbar Icons Configuration
 
 * [`/quickbar/icons.json`](https://github.com/Silverfeelin/Starbound-Quickbar-Mini/blob/master/quickbar/icons.json)
 
 When the Quickbar opens, all interfaces present in this file are added to the Quickbar.
 
-### Patching
+## Patching
 
 To add your interface, simply patch the file to add your own JSON object. You can repeat this addition if you want to add multiple interfaces.
 
@@ -38,7 +40,7 @@ You can use the below template and fill in the details by reading the rest of th
 ]
 ```
 
-#### Identifier
+### Identifier
 
 Each interface needs a unique identifier. This can be any string, but using a simple name may lead to conflicts with other mods.
 
@@ -46,7 +48,7 @@ Each interface needs a unique identifier. This can be any string, but using a si
 |---|
 | `"/items/silverfeelin:wardrobe"` |
 
-#### Label
+### Label
 
 The `label` parameter is used to display your interface name to users. It will be displayed in the Quickbar next to your interface icon.
 
@@ -55,7 +57,7 @@ The `label` parameter is used to display your interface name to users. It will b
 Example: `"^cyan;My Cool Interface"`.
 
 
-#### Icon
+### Icon
 
 The icon parameter is used to display a small icon next to your interface name (label).
 You'll generally want to create or use a 16x16 sprite. Expected value is the asset path to an icon.

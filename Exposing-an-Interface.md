@@ -74,6 +74,8 @@ The main interfaces available in the Quickbar range from `-1150` to `-1000`.
 
 The action defines what the Quickbar does when someone opens your interface.
 
+---
+
 #### pane
 
 This action will trigger a `player.interact`  call. Although this is generally used to open a ScriptPane interface, it can be used for any interaction.
@@ -83,7 +85,9 @@ This action will trigger a `player.interact`  call. Although this is generally u
 | `[ "pane", "/interface/colorPicker/colorPicker.config" ]` |
 | `[ "pane", { "type": "OpenTeleportDialog", "config": ... } ]`
 
-* **exec**
+---
+
+ **exec**
 
 You can also run code directly through the Quickbar. When the user clicks on the menu entry, the provided script will be executed in the context of a ScriptPane interface. This means you can access tables like `player` and `world`.
 

@@ -34,7 +34,7 @@ You can use the below template and fill in the details by reading the rest of th
       "label": "LABEL",
       "icon": "ICON",
       "weight": 0,
-      "action": [ "ACTION" ],
+      "action": [ "ACTION" ]
     }
   }
 ]
